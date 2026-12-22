@@ -1,6 +1,6 @@
 """
 Plant Disease Detector - Streamlit frontend
-Run:  python -m streamlit run app.py
+Run:  python -m streamlit run app2.py
 """
 
 import hashlib
@@ -10,7 +10,7 @@ import json
 import os
 from datetime import datetime
 
-import runpy as np
+import numpy as np
 import streamlit as st
 from PIL import Image, ImageOps
 
