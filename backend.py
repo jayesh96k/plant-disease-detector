@@ -24,8 +24,12 @@ _TRANSFORM = transforms.Compose([
 
 
 def _swin_reshape_transform(tensor, height=7, width=7):
+    if tensor.ndim == 4:
+        # Newer timm outputs (B, H, W, C) -> convert to (B, C, H, W)
+        return tensor.permute(0, 3, 1, 2)
+    # Older timm outputs (B, H*W, C) -> reshape to (B, H, W, C) then (B, C, H, W)
     result = tensor.reshape(tensor.size(0), height, width, tensor.size(2))
-    return result.transpose(2, 3).transpose(1, 2)
+    return result.permute(0, 3, 1, 2)
 
 
 def _ensure_weights():
