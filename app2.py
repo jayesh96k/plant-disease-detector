@@ -2,7 +2,7 @@
 Plant Disease Detector - Streamlit frontend
 Run:  python -m streamlit run app2.py
 """
-
+#Program done GG
 import hashlib
 import html
 import io
